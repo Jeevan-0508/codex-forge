@@ -25,7 +25,7 @@ Start a new Codex session, then ask it to use `$seo-audit` on `demos/seo-audit/i
 node packages/cli/cli.mjs port uninstall seo-audit --approve
 ```
 
-For a complete clean-environment measurement, run `npm run onboarding:acceptance`. It uses a temporary skill root and reports the elapsed time.
+For a complete clean-environment measurement, run `npm run onboarding:acceptance`. It creates a unique temporary root, previews and installs `seo-audit`, exercises the installed script, uninstalls it, and prints JSON evidence including `accepted`, `dry_run_previewed`, `report_score`, `report_verified`, `uninstalled`, `elapsed_ms`, and `evidence_directory`. The temporary evidence directory is left available for inspection; remove it after copying the evidence. For copy-paste PowerShell and POSIX clean-room commands and the required report fields, see [Community testing](docs/COMMUNITY_TESTING.md).
 
 ## What is published
 
@@ -75,7 +75,7 @@ node packages/cli/cli.mjs port uninstall project-flow --dry-run
 node packages/cli/cli.mjs port uninstall project-flow --approve
 ```
 
-The default root is `~/.agents/skills`. For isolated testing on Windows PowerShell, macOS, and Linux, set `CODEX_SKILL_ROOT` to a temporary directory. The CLI supports `--dry-run`, approval-gated replacement, backup, rollback, and recoverable uninstall. It does not edit Codex configuration.
+The default root is `~/.agents/skills`. For isolated testing on Windows PowerShell, macOS, and Linux, set `CODEX_SKILL_ROOT` to a new, unique temporary directory for that run; do not reuse or point it at your normal skill root. Set it only for the current shell/process, restore or unset it when the run ends, and remove the temporary directory only after saving the evidence. Uninstall moves the installed port into a recoverable backup under that temporary root, so inspect or copy the evidence before removing the whole root. The CLI supports `--dry-run`, approval-gated replacement, backup, rollback, and recoverable uninstall. It does not edit Codex configuration.
 
 ## Evidence, not hype
 
@@ -85,7 +85,7 @@ The Phase 7 functional smoke benchmark ran four valid paired trials on fresh loc
 - Browser-game slice: baseline `2/3`, assisted `3/3`.
 - No timeouts; no network, credentials, paid services, or package installs.
 
-This is a limited fixture result, not a generalized model-improvement claim. Runtime compatibility, functional correctness, latency, and quality are reported separately. See the [benchmark methodology](benchmarks/README.md) and [raw Phase 7 evidence](benchmarks/results/phase-7-latest.json). The Phase 6 evidence remains preserved in the repository and website.
+This is a limited fixture result, not a generalized model-improvement claim. Runtime compatibility, functional correctness, latency, and quality are reported separately. Independent compatibility reports should identify the commit, OS and architecture, shell, Node/npm versions, Codex version or `not-run`, exact commands, temporary skill-root path, expected versus observed results, report fields, uninstall and cleanup status, and whether network, credentials, package installation, or paid services were used. See the [benchmark methodology](benchmarks/README.md), [raw Phase 7 evidence](benchmarks/results/phase-7-latest.json), and the [community testing report format](docs/COMMUNITY_TESTING.md). The Phase 6 evidence remains preserved in the repository and website.
 
 ## Security and licensing
 
