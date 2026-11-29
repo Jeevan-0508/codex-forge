@@ -1,0 +1,22 @@
+{
+  "source_skill": "yt-script",
+  "source_repository": "Jakeschincariol/youtube-agent-skill",
+  "source_revision": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+  "source_license": "MIT",
+  "copied_reference_assets": [
+    "hooks.json",
+    "hookscore.py"
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "hooks.json",
+    "hookscore.py"
+  ],
+  "nonportable_features": [
+    "claude-runtime-name",
+    "claude-instruction-file",
+    "mcp-or-hook"
+  ],
+  "rejected": [],
+  "status": "converted"
+}

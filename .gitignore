@@ -1,0 +1,5 @@
+node_modules/
+ports/**/__pycache__/
+vendor/**/__pycache__/
+*.pyc
+npm-debug.log*
