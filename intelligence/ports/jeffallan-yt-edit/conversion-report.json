@@ -1,0 +1,16 @@
+{
+  "source_skill": "yt-edit",
+  "source_repository": "Jakeschincariol/youtube-agent-skill",
+  "source_revision": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+  "source_license": "MIT",
+  "copied_reference_assets": [
+    "deadair.py"
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "deadair.py"
+  ],
+  "nonportable_features": [],
+  "rejected": [],
+  "status": "converted"
+}

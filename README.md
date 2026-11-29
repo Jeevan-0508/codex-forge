@@ -112,3 +112,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [RELEASE.md](RELEASE.md), [CHANGELOG.md]
 ## Community testing
 
 Try the [independent reproduction challenge](docs/COMMUNITY_TESTING.md) and share reproducible results, including failures. Contributions and technical criticism are welcome.
+
+
+## Intelligence expansion (integration preview)
+
+The Phase 7 intelligence workspace is isolated in [`intelligence/`](intelligence/README.md) to preserve the existing CLI and port registry. Run `npm run intelligence:test`, `npm run intelligence:skills`, `npm run intelligence:ports`, and `npm run intelligence:demo` from the repository root. The eleven additional ports remain preview-only, not registered with the canonical installer. Prior fresh-session evidence applies to the original workspace; combined host discovery and CI must be verified before release. See [migration notes](intelligence/INTEGRATION.md).

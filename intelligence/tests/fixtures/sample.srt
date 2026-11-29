@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,000
+Opening the topic with a concrete promise.
+
+2
+00:00:15,000 --> 00:00:28,000
+The first section explains the problem.
+
+3
+00:00:32,000 --> 00:00:46,000
+The second section shows the evidence.
+
+4
+00:00:50,000 --> 00:01:05,000
+The third section tests the assumption.
+
+5
+00:01:10,000 --> 00:01:25,000
+The fourth section gives the decision.
+
+6
+00:01:30,000 --> 00:01:45,000
+The final section gives the next action.

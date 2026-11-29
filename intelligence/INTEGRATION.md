@@ -1,0 +1,3 @@
+# Integration preview
+
+Imported the complete Phase 7 source tree from 877afb0b4aa6d255a4201d24ad2efac536daefe1 into an isolated workspace. Canonical CLI, registry and tests remain unchanged; root verify now also runs the expansion checks. Run the demo with npm run intelligence:demo. The original workspace README and evidence are historical; they do not prove combined runtime or host discovery. The eleven ports are not yet registered with the canonical installer. The optional external API catalogue is not bundled. No live publishing or provider calls are enabled by this integration. Review CI, source attribution, path assumptions and fresh Codex discovery before merge. Tracks #13.

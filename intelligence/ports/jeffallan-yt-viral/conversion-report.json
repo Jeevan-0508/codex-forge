@@ -1,0 +1,18 @@
+{
+  "source_skill": "yt-viral",
+  "source_repository": "Jakeschincariol/youtube-agent-skill",
+  "source_revision": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+  "source_license": "MIT",
+  "copied_reference_assets": [
+    "swipe.py"
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "swipe.py"
+  ],
+  "nonportable_features": [
+    "mcp-or-hook"
+  ],
+  "rejected": [],
+  "status": "converted"
+}
