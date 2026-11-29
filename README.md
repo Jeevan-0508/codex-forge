@@ -108,3 +108,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [RELEASE.md](RELEASE.md), [CHANGELOG.md]
 - Add more narrowly scoped ports only after license, security, runtime, and functional evidence.
 - Repeat benchmark trials before making any broader quality claim.
 - Consider an npm release only after ownership, provenance, signing, and publication approval are complete.
+
+## Community testing
+
+Try the [independent reproduction challenge](docs/COMMUNITY_TESTING.md) and share reproducible results, including failures. Contributions and technical criticism are welcome.
