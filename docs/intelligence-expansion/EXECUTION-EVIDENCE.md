@@ -11,13 +11,24 @@
 - CODEX//FORGE baseline: upstream `npm test` passed 23 with 1 environment-skipped symlink test; `npm run check`, `npm run security`, and `npm run licenses` passed. The license audit still reports its two pre-existing unresolved catalog entries (`NOASSERTION`) as restricted.
 - API catalog health: 2,336 active records, 17 docs-checked, no live-checked records, last refresh 2026-11-11. No provider data endpoint was called.
 
+## Fresh Codex-session verification
+
+Five independent fresh Codex sessions discovered, selected, and executed the five native manifests:
+
+- `youtube-intelligence` selected `youtube` / `yt-plan` for AGENT//RECEIPT strategy; `PASS WITH CONDITIONS`.
+- `api-intelligence-v2` selected `api` for logistics fraud discovery; 20 local candidates, 19 conditional and 1 rejected.
+- `product-intelligence` selected `product`; six reusable portfolio components returned and verdict `NEEDS EVIDENCE`.
+- `intelligence-router` routed YouTube, API, and product/review intents with `side_effects: []`.
+- `intelligence-review` ran the release evidence/security review; 17 focused checks passed.
+
+All five sessions reported no network, credentials, paid usage, publishing, destructive writes, or workspace edits. The router intentionally requires an explicit YouTube/video/channel signal; a generic “content strategy” phrase conservatively routes to review.
+
 ## Mandatory scenario coverage
 
 The deterministic fixtures in `fixtures/scenarios.json` cover the requested scenarios. The tests directly exercise API recommendation/rejection, YouTube brief/profile/publishing gates, product evidence gaps, cross-module routing, malicious instruction detection, and default side-effect denial. The scenarios are mocked or source-audit cases, not claims of live provider success.
 
 ## Explicitly not verified here
 
-- Dynamic discovery/invocation of the newly created skills in a fresh Codex host session.
 - Live API availability, current pricing, terms, rate limits, privacy, or commercial-use permissions.
 - Any YouTube account/channel analytics, upload, comment, or authentication action.
 - Notion’s twelve-product source content, because the public page returned only a JavaScript shell through the approved extraction path.
