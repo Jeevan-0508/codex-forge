@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Evidence-gated YouTube, API, product intelligence and routing modules for the Codex ecosystem.",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test": "node --test tests/*.test.mjs",
     "verify:skills": "node scripts/verify-skill-discovery.mjs",
     "verify:ports": "node --test tests/ports.test.mjs",
     "demo": "node scripts/demo.mjs"
