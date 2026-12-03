@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "install_contract": "codex-forge-v1",
+  "id": "jeffallan-yt-audit",
+  "version": "0.1.0",
+  "runtime": "codex",
+  "entrypoint": "SKILL.md",
+  "verification_status": "harness-verified",
+  "verification": {
+    "harness": "passed",
+    "real_codex_session": "pending"
+  },
+  "license_status": "cleared",
+  "license": "MIT",
+  "dependencies": [],
+  "source": {
+    "repository": "Jakeschincariol/youtube-agent-skill",
+    "url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+    "revision": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+    "original_license": "MIT",
+    "attribution": "Jake Schincariol",
+    "copied_upstream_files": true,
+    "copy_policy": "adapted-with-attribution"
+  },
+  "files": {
+    "conversion-report.json": "37690f293234b9336c591d08f618c04534e4e1c87a53bf8930a842a3830518b0",
+    "CONVERSION.md": "ec5bb1849a940065ca36f5138bdc317807e2a11dfeaceb0d7480468ba0270a57",
+    "LICENSE.txt": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
+    "NOTICE.md": "98958229d2ca17c0cfeab47f0c30a7ef8c0fbbbd9c2c27ed71c8ba1af953282f",
+    "SKILL.md": "7fd773007dacdc7b28517e3681dabcbdf8ee29cbe1f25007873c83e51bda33d6"
+  }
+}

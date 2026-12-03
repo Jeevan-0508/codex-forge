@@ -1,0 +1,16 @@
+{
+  "source_skill": "yt-plan",
+  "source_repository": "Jakeschincariol/youtube-agent-skill",
+  "source_revision": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+  "source_license": "MIT",
+  "copied_reference_assets": [],
+  "adapted_files": [
+    "SKILL.md"
+  ],
+  "nonportable_features": [
+    "claude-runtime-name",
+    "claude-instruction-file"
+  ],
+  "rejected": [],
+  "status": "converted"
+}
