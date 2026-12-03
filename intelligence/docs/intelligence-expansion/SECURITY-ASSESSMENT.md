@@ -5,10 +5,10 @@
 - External documents and source-derived text are flagged as untrusted data when they match common prompt-injection patterns.
 - Suspicious routed requirements are blocked before handlers run; handler-declared side effects require typed, action-specific approvals in `src/core/approval.mjs`.
 - Network, credentials, paid usage, publishing, and destructive writes are disabled by default.
-- YouTube execution is limited to a local whitelist of vendored Python utilities. The utilities use Python standard-library modules and do not contain network, subprocess, OAuth, upload, or credential code in the reviewed revision.
+- YouTube execution is limited to a local whitelist of vendored Python utilities. The utilities use Python standard-library modules and do not contain network, subprocess, OAuth, upload, or credential code in the reviewed revision. The interpreter must be a bare allowlisted Python command resolved from PATH; workspace-local executable lookalikes and arbitrary interpreter paths are rejected.
 - Vendored utility scripts are hash-checked against `vendor/youtube-agent-skill/INTEGRITY.json`, with workspace/vendor input confinement, a 10 MB input limit, and a 15-second subprocess timeout.
 - API recommendations keep unknown pricing, privacy, licensing, rate limits, geography, and availability unknown. Documentation presence is not operational proof.
-- Generated API code requires an injected `fetch` implementation, HTTPS public destination, fixed GET behavior, redirect rejection, timeout, and is not a provider authorization.
+- Generated API code requires an injected `fetch` implementation, HTTPS public destination, fixed GET behavior, redirect rejection, timeout, private/link-local/loopback/IPv4-mapped destination blocking, and no embedded URL credentials; it is not a provider authorization.
 - Product outputs use `NEEDS EVIDENCE` rather than fabricated demand, market size, revenue, or profitability.
 - Source provenance records revision, license, access status, and limitations.
 
