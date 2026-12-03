@@ -24,6 +24,14 @@ test('integration generation is offline and injectable', () => {
   assert.match(code, /inject a mock or approved fetch/);
   assert.equal(assessMcpCompatibility({ docs_url: 'https://example.test/docs' }).status, 'unknown');
   assert.throws(() => generateIntegrationStub({ docs_url: 'http://127.0.0.1/internal' }), /HTTPS|private|loopback/);
+  for (const docs_url of [
+    'https://169.254.169.254/latest/meta-data',
+    'https://[fd00::1]/internal',
+    'https://[::ffff:127.0.0.1]/internal',
+    'https://user:secret@example.test/docs',
+  ]) {
+    assert.throws(() => generateIntegrationStub({ docs_url }), /private|link-local|loopback|credentials/);
+  }
 });
 
 test('unknown commercial facts cannot become an integration approval', () => {

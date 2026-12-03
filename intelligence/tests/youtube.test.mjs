@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { YOUTUBE_CAPABILITIES, createCreatorProfile, learnWithJeevanProfile, publishingDecision } from '../src/youtube/index.mjs';
+import { YOUTUBE_CAPABILITIES, createCreatorProfile, learnWithJeevanProfile, publishingDecision, runLocalUtility } from '../src/youtube/index.mjs';
 
 test('upstream YouTube capability inventory is eleven skills and never publishes', () => {
   assert.equal(YOUTUBE_CAPABILITIES.length, 11);
@@ -22,4 +22,15 @@ test('creator profiles retain user-provided topics only', () => {
 test('publishing remains approval-gated', () => {
   assert.equal(publishingDecision().allowed, false);
   assert.equal(publishingDecision({ approved: true }).allowed, true);
+});
+
+test('local utilities reject interpreter paths instead of trusting their basename', async () => {
+  await assert.rejects(
+    () => runLocalUtility('title', [], { python: './python' }),
+    /bare allowlisted Python command/,
+  );
+  await assert.rejects(
+    () => runLocalUtility('title', [], { python: 'C:\\workspace\\python.exe' }),
+    /bare allowlisted Python command/,
+  );
 });

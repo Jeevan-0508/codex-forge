@@ -1,5 +1,6 @@
 import os from 'node:os';
 import path from 'node:path';
+import net from 'node:net';
 import { pathToFileURL } from 'node:url';
 import { evidence, evaluateEvidence, detectEmbeddedInstructions } from '../core/evidence.mjs';
 import { createExecutionPolicy, requireApproval } from '../core/approval.mjs';
@@ -127,11 +128,31 @@ export function buildSyncPlan({ currentSourceCommit = null, latestSourceCommit =
   };
 }
 
+function blockedDocumentationHostname(hostname) {
+  const normalized = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  if (normalized === 'localhost' || normalized.endsWith('.localhost') || normalized.endsWith('.local')) return true;
+  if (net.isIP(normalized) === 4) {
+    const octets = normalized.split('.').map(Number);
+    return octets[0] === 0 || octets[0] === 10 || octets[0] === 127 ||
+      (octets[0] === 169 && octets[1] === 254) ||
+      (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) ||
+      (octets[0] === 192 && octets[1] === 168);
+  }
+  if (net.isIP(normalized) === 6) {
+    return normalized === '::' || normalized === '::1' ||
+      /^(?:fc|fd)[0-9a-f]{2}:/.test(normalized) ||
+      /^fe[89ab][0-9a-f]:/.test(normalized) ||
+      /^::ffff:/.test(normalized);
+  }
+  return false;
+}
+
 export function generateIntegrationStub(candidate, { language = 'javascript' } = {}) {
   if (!candidate?.docs_url) throw new TypeError('candidate must include docs_url');
   const url = new URL(candidate.docs_url);
   if (url.protocol !== 'https:') throw new TypeError('integration stubs require an HTTPS documentation URL');
-  if (/^(localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|::1|\[::1\])$/i.test(url.hostname) || /^(10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[0-1])\.)/.test(url.hostname)) throw new TypeError('private or loopback documentation URL is not allowed');
+  if (url.username || url.password) throw new TypeError('documentation URL must not contain embedded credentials');
+  if (blockedDocumentationHostname(url.hostname)) throw new TypeError('private, link-local, or loopback documentation URL is not allowed');
   const safeUrl = JSON.stringify(candidate.docs_url);
   if (language !== 'javascript') throw new TypeError('only javascript stub generation is supported');
   return `// Generated offline; review auth, privacy, pricing, limits, and terms before use.\nexport async function callApi(fetchImpl) {\n  if (typeof fetchImpl !== 'function') throw new TypeError('inject a mock or approved fetch implementation');\n  const response = await fetchImpl(${safeUrl}, { method: 'GET', redirect: 'error', signal: AbortSignal.timeout(8000), headers: { accept: 'application/json' } });\n  if (!response.ok) throw new Error(\`provider returned HTTP \${response.status}\`);\n  return { status: response.status, data: await response.json() };\n}\n`;

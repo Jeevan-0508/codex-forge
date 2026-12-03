@@ -12,6 +12,43 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VENDOR = path.resolve(HERE, '../../vendor/youtube-agent-skill/skills');
 const VENDOR_ROOT = path.resolve(HERE, '../../vendor/youtube-agent-skill');
 const MAX_UTILITY_INPUT_BYTES = 10 * 1024 * 1024;
+const ALLOWED_PYTHON_COMMANDS = new Set(['python', 'python3', 'python.exe', 'python3.exe']);
+
+function isWithin(root, candidate) {
+  return candidate === root || candidate.startsWith(`${root}${path.sep}`);
+}
+
+function resolveApprovedPython(command) {
+  if (typeof command !== 'string' || !ALLOWED_PYTHON_COMMANDS.has(command.toLowerCase())) {
+    throw new TypeError('utility interpreter must be a bare allowlisted Python command resolved from PATH');
+  }
+
+  const workspaceRoot = path.resolve(process.cwd());
+  const candidates = [];
+  for (const entry of (process.env.PATH || '').split(path.delimiter)) {
+    const directory = path.resolve(entry || '.');
+    candidates.push(path.join(directory, command));
+    if (process.platform === 'win32' && !path.extname(command)) {
+      for (const extension of (process.env.PATHEXT || '.EXE;.CMD;.BAT').split(';')) {
+        candidates.push(path.join(directory, `${command}${extension.toLowerCase()}`));
+      }
+    }
+  }
+
+  for (const candidate of candidates) {
+    try {
+      const realPath = fs.realpathSync(candidate);
+      if (!fs.statSync(realPath).isFile()) continue;
+      const name = path.basename(realPath).toLowerCase();
+      if (!/^python(?:3(?:\.\d+)?)?(?:\.exe)?$/.test(name)) continue;
+      if (isWithin(workspaceRoot, realPath) || isWithin(VENDOR_ROOT, realPath)) continue;
+      return realPath;
+    } catch {
+      // Continue searching PATH entries; a missing or inaccessible candidate is not usable.
+    }
+  }
+  throw new Error('an approved Python interpreter was not found on PATH');
+}
 
 export const YOUTUBE_CAPABILITIES = Object.freeze([
   ['yt-audit', 'channel and packaging audit'],
@@ -105,8 +142,7 @@ export async function runLocalUtility(name, args = [], { python = process.env.PY
   if (!mapping) throw new TypeError(`unsupported YouTube utility: ${name}`);
   if (!Array.isArray(args) || args.some((arg) => typeof arg !== 'string')) throw new TypeError('utility args must be strings');
   if (JSON.stringify(args).length > 20000) throw new RangeError('utility arguments are too large');
-  const interpreter = path.basename(python).toLowerCase();
-  if (!['python', 'python3', 'python.exe', 'python3.exe'].includes(interpreter)) throw new TypeError('utility interpreter is not allowlisted');
+  const interpreter = resolveApprovedPython(python);
   const script = path.join(VENDOR, mapping[0], mapping[1]);
   const integrityPath = path.join(VENDOR_ROOT, 'INTEGRITY.json');
   if (!fs.existsSync(integrityPath)) throw new Error('vendored utility integrity manifest is missing');
@@ -123,7 +159,7 @@ export async function runLocalUtility(name, args = [], { python = process.env.PY
     if (!insideWorkspace && !insideVendor) throw new Error('utility input must be inside the current workspace or reviewed vendor directory');
     if (fs.statSync(resolved).isFile() && fs.statSync(resolved).size > MAX_UTILITY_INPUT_BYTES) throw new RangeError('utility input exceeds the 10 MB safety limit');
   }
-  const result = await spawnFileAsync(python, [script, ...args], { windowsHide: true, maxBuffer: 1024 * 1024, timeout: 15000 });
+  const result = await spawnFileAsync(interpreter, [script, ...args], { windowsHide: true, maxBuffer: 1024 * 1024, timeout: 15000 });
   return { stdout: result.stdout, stderr: result.stderr, script, side_effects: [] };
 }
 
